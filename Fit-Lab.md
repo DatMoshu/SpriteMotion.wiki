@@ -12,7 +12,7 @@ preview.
 > [PR #19](https://github.com/DatMoshu/SpriteMotion/pull/19) (pending merge). Until it is merged, `main` has the previous styling, the old direction ring and the
 > single 3D view; everything else on this page already applies.
 
-Source guide: [tools/fit-lab/README.md](https://github.com/DatMoshu/SpriteMotion/blob/main/tools/fit-lab/README.md).
+Step by step: [Guide: Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow). Source guide: [tools/fit-lab/README.md](https://github.com/DatMoshu/SpriteMotion/blob/main/tools/fit-lab/README.md).
 
 ## Start
 

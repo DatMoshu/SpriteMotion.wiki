@@ -6,6 +6,10 @@
 - [Quick Tour: Workbench](Quick-Tour-Workbench)
 - [Gallery](Gallery)
 
+**Guides**
+- [Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow)
+- [Render an item end to end](Guide-Blender-Render-End-to-End)
+
 **Tools**
 - [Content Studio](Content-Studio)
 - [Fit Lab](Fit-Lab)

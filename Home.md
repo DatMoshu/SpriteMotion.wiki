@@ -55,6 +55,17 @@ launchers/editor/workbench.bat cc0-starter
 Content Studio opens at http://127.0.0.1:8772 and Fit Lab at http://127.0.0.1:8774. Full walkthrough, Linux/macOS
 notes and every setting: [Installation](Installation), then [Quick Tour: Workbench](Quick-Tour-Workbench).
 
+## Guides
+
+Step-by-step, per task: goal, prerequisites, exact commands, expected output and common mistakes.
+
+| Guide | Use it when |
+|---|---|
+| [Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow) | a part floats, pokes through or sits wrong in some animations or facings |
+| [Render an item end to end](Guide-Blender-Render-End-to-End) | you want finished frames, a `.vd` and an import package |
+
+More guides are planned: cleaning up with masking data, exporting to GUO, and troubleshooting.
+
 ## Quick links
 
 | Get started | Use the tools | Under the hood | Help out |
