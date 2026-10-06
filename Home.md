@@ -63,8 +63,10 @@ Step-by-step, per task: goal, prerequisites, exact commands, expected output and
 |---|---|
 | [Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow) | a part floats, pokes through or sits wrong in some animations or facings |
 | [Render an item end to end](Guide-Blender-Render-End-to-End) | you want finished frames, a `.vd` and an import package |
+| [Clean up with masking](Guide-Masking-Cleanup) | the render has holes, or the body shows through the item |
+| [Troubleshoot a failing step](Guide-Troubleshooting) | something fails and you don't know which part |
 
-More guides are planned: cleaning up with masking data, exporting to GUO, and troubleshooting.
+A guide for exporting to GUO is planned.
 
 ## Quick links
 

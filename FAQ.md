@@ -1,5 +1,8 @@
 # FAQ and Troubleshooting
 
+Not sure where a problem starts? Follow [Troubleshoot a failing step](Guide-Troubleshooting) first. For holes and
+poke-through, see [Clean up with masking](Guide-Masking-Cleanup).
+
 ## General
 
 **Does SpriteMotion include Ultima Online art or client files?**

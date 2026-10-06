@@ -9,6 +9,8 @@
 **Guides**
 - [Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow)
 - [Render an item end to end](Guide-Blender-Render-End-to-End)
+- [Clean up with masking](Guide-Masking-Cleanup)
+- [Troubleshoot a failing step](Guide-Troubleshooting)
 
 **Tools**
 - [Content Studio](Content-Studio)
