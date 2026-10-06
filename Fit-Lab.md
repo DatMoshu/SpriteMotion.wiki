@@ -4,9 +4,13 @@ Fit Lab shows equipment parts on the **animated UO body through the UO camera**,
 slot's fit, hides body faces under clothes to stop poke-through, and renders the real Blender output beside the live
 preview.
 
-![Fit Lab tour](images/fit-lab-tour.gif)
+![Fit Lab tour: the walk turning through all 8 facings](images/fit-lab-tour.gif)
 
 [▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4)
+
+> **New look, facing ring and 2×2 view:** the screenshots on this page show the DirectorDeck-styled Fit Lab from
+> [PR #19](https://github.com/DatMoshu/SpriteMotion/pull/19) (pending merge). Until it is merged, `main` has the previous styling, the old direction ring and the
+> single 3D view; everything else on this page already applies.
 
 Source guide: [tools/fit-lab/README.md](https://github.com/DatMoshu/SpriteMotion/blob/main/tools/fit-lab/README.md).
 
@@ -31,8 +35,26 @@ turn an arbitrary folder of raw models into a pack; see [Asset Packs](Asset-Pack
 |---|---|
 | **Top** | Pack, save status, **Undo**, **Redo**, **Save**, *Open Content Studio* link |
 | **Left** | Slot dropdown and its items. Tick items to show them in 3D; click one (or its preview card) to select it. *Load fitted GLBs from a folder*. |
-| **Centre** | **Live 3D** (drag to orbit, **UO camera** resets, *Hidden faces*), the **Blender render** pane, the action dropdown, direction ring 0–7 (dashed 5–7 are mirrored like the client), **Play** and the frame slider. Below: enlarged **slot previews** with their own *Animate*, *Cycle directions*, *Size*, *Base*, *Poke pixels* and *Steady head* controls. |
+| **Centre** | **Live 3D** (drag to orbit, **1 view / 2×2**, **UO camera** resets, *Hidden faces*), the **Blender render** pane, the action dropdown, the **facing ring**, **Play** and the frame slider. Below: enlarged **slot previews** with their own *Animate*, *Cycle directions*, *Size*, *Base*, *Poke pixels* and *Steady head* controls. |
 | **Right** | Tabs: **Fit**, **Corrections**, **Render**, **Measure**, **History** |
+
+## Facing ring and 2×2 view
+
+![The facing ring and transport bar](images/fit-lab-facing-ring.png)
+
+Each number on the ring sits where the character faces on screen under the UO camera: **0** faces the viewer, then
+each step turns 45° clockwise (1 down-left, 2 left, 3 up-left, 4 away, 5 up-right, 6 right, 7 down-right). The needle
+and the label beside the ring show the current facing. Click a number, or focus the ring and use the arrow keys to turn
+one step. Dashed 5–7 are mirrored from 3–1, as in the client.
+
+![Front and back views of a CC0 vest during the walk](images/fit-lab-front-back.gif)
+
+**1 view / 2×2** (remembered per browser) switches the 3D pane between the orbit view and four views: the orbit view
+plus fixed **Front**, **Side** and **Back** views that turn with the character, so Front always shows the face. Use it
+to check a garment from every side while you adjust one slider. The animation, hidden-face overlay and item visibility
+apply to all four.
+
+![2×2 view while fitting the vest](images/fit-lab-quad-view.png)
 
 ## Fit tab
 

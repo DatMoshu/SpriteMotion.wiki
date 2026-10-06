@@ -2,9 +2,9 @@
 
 **Make new Ultima Online equipment that animates like the original: drop in a 3D model, fit it on the classic body, get client-ready sprites for all 35 actions and 8 directions.**
 
-![Fit Lab: playing the walk, nudging scale and offset, switching actions](images/fit-lab-tour.gif)
+![Fit Lab: a CC0 vest walking through all 8 facings, seen from the orbit, front, side and back views](images/fit-lab-vest-quad.gif)
 
-[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4)
+[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4): the whole lab while the walk turns through all 8 facings.
 
 SpriteMotion is a local, MIT-licensed content-authoring toolkit for the classic 2D Ultima Online client. You bring
 a 3D item (or a mapped asset pack), place it on the animated UO body in a browser, and Blender renders transparent

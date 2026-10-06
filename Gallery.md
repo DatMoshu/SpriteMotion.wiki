@@ -13,26 +13,36 @@ shield, boots, cloak, backpack (bottom row). The starter set covers all 25 UO la
 
 ## Fit Lab
 
+Recorded frame by frame, so every clip loops cleanly as a GIF. These show the restyled Fit Lab from [PR #19](https://github.com/DatMoshu/SpriteMotion/pull/19)
+(pending merge).
+
 ![Fit Lab tour](images/fit-lab-tour.gif)
 
-[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4): playing the walk, nudging scale and offset, switching
-actions.
+[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4): the whole lab while a CC0 vest walks through all 8 facings.
+
+| | |
+|---|---|
+| ![Vest in the 2×2 view](images/fit-lab-vest-quad.gif) **Vest (InnerTorso)** in the 2×2 view: orbit, front, side and back, all 8 facings. [MP4](videos/fit-lab-vest-quad.mp4) | ![Backpack in the 2×2 view](images/fit-lab-backpack-quad.gif) **Backpack** (rigid binding) in the 2×2 view. [MP4](videos/fit-lab-backpack-quad.mp4) |
+
+![Front and back of the vest during one walk cycle](images/fit-lab-front-back.gif)
+
+Front and back of the vest over one walk cycle: a short loop for posts and chat.
 
 ![Fit Lab overview](images/fit-lab-overview.png)
 
-The full Fit Lab layout with the Arms slot selected: slot and item list (left), live 3D body through the UO camera,
-Blender render pane, action and direction ring, enlarged slot preview, and the Fit tab with slot fit, binding,
-per-item and left/right offsets.
+The full Fit Lab layout with the robe (OuterTorso) selected: slot and item list (left), the 3D pane in 2×2, the
+Blender render pane, action and facing ring, enlarged slot preview, and the Fit tab with slot fit, binding, per-item
+and left/right offsets.
 
 ![Blender sprite sheet in Fit Lab](images/fit-lab-sprite-sheet.png)
 
-The **Sprite sheet** view of the Blender render pane for the cloak: every frame of the 5 stored directions
+The **Sprite sheet** view of the Blender render pane for the robe: every frame of the 5 stored directions
 (directions 5 to 7 are mirrored from 3 to 1 in the client). The status reads *Matches the saved fit*.
 
-![Body faces hidden under the robe](images/fit-lab-hidden-faces.png)
+![Body faces hidden under the sleeves](images/fit-lab-hidden-faces.png)
 
-**Hidden faces** turned on for the robe (OuterTorso, layer 22): body faces under the garment are removed from the
-fitting body so they cannot poke through. The bottom bar reports the number of hidden body faces.
+**Hidden faces** turned on for the sleeves (Arms, layer 19), in red from all four sides: body faces under the
+garment are removed from the fitting body so they cannot poke through. The bar reports the number of hidden faces.
 
 ### One screenshot per slot
 
