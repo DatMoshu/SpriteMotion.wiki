@@ -67,7 +67,8 @@ python tools/uopack/run.py pack <folder> --source <data dir> --stage <stage fold
 python tools/uopack/run.py roundtrip <folder>
 ```
 
-Animation folders hold one sidecar per action and direction (`anim/body_0581/a00_d0.json`), listing its frame PNGs
+`unpack` and `roundtrip` read from `--from <data dir>`, which defaults to `UO_CLIENT_DATA`; `pack --source` names the
+same folder so unchanged entries keep their original bytes. Animation folders hold one sidecar per action and direction (`anim/body_0581/a00_d0.json`), listing its frame PNGs
 with their centres. New or repainted frames can be RGBA: `pack` maps them onto the group's palette, or builds one.
 Every record is decoded again and compared with its PNGs before it is written.
 
