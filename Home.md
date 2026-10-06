@@ -65,8 +65,7 @@ Step-by-step, per task: goal, prerequisites, exact commands, expected output and
 | [Render an item end to end](Guide-Blender-Render-End-to-End) | you want finished frames, a `.vd` and an import package |
 | [Clean up with masking](Guide-Masking-Cleanup) | the render has holes, or the body shows through the item |
 | [Troubleshoot a failing step](Guide-Troubleshooting) | something fails and you don't know which part |
-
-A guide for exporting to GUO is planned.
+| [Take content into GUO](Guide-Export-to-GUO) | you want SpriteMotion content staged for the GUO client and a private shard |
 
 ## Quick links
 

@@ -11,6 +11,7 @@
 - [Render an item end to end](Guide-Blender-Render-End-to-End)
 - [Clean up with masking](Guide-Masking-Cleanup)
 - [Troubleshoot a failing step](Guide-Troubleshooting)
+- [Take content into GUO](Guide-Export-to-GUO)
 
 **Tools**
 - [Content Studio](Content-Studio)
