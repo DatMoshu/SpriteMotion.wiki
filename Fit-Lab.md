@@ -70,7 +70,7 @@ apply to all four.
 **Front/back depth** changes only the rest-pose front-to-back size (Blender Y), before rotation. Use it for a
 shallow torso shell instead of raising Scale and widening the shoulders.
 
-![Hidden body faces under the robe](images/fit-lab-hidden-faces.png)
+![Hidden body faces (red) under the sleeves, from all four sides](images/fit-lab-hidden-faces.png)
 
 ## Corrections tab: scoped fixes
 
