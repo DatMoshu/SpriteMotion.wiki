@@ -3,11 +3,12 @@
 **Goal:** fit and render equipment with SpriteMotion, then stage it into [GUO](https://github.com/DatMoshu/GodotUO)
 as data the GUO client and a private shard can load, without ever writing to your UO install.
 
-> **Status (2026-10-06).** Fitting inside GUO and staging through `tools/uopack` work today. A direct importer for
-> SpriteMotion build jobs (`uopack from-job`) is **coming**: it is GUO's next integration milestone, built on a
-> shared SpriteMotion package. Until then, a finished SpriteMotion build goes to the classic client through its
-> `.vd` (see [Render an item end to end](Guide-Blender-Render-End-to-End)), and GUO stages content through the routes
-> below.
+> **Status (2026-10-10).** Fitting inside GUO and staging through `tools/uopack` work today. On the SpriteMotion
+> side, a finished build job now exports as a **transfer artifact** (`tools/transfer-export`, step 3 below), the
+> versioned hand-off format meant for GUO, readable with the `spritemotion` package. A GUO importer for it
+> (`uopack from-job`) is **planned, not yet scheduled**. Until it exists, a finished build goes to the
+> classic client through its `.vd` (see [Render an item end to end](Guide-Blender-Render-End-to-End)), and GUO stages
+> content through the routes below.
 
 ## How the two fit together
 
@@ -79,8 +80,22 @@ python tools/uopack/run.py from-outfit-lab <SpriteMotion workspace>/ultima-onlin
 python tools/uodata_write/run.py outfit --stage <stage folder> --source <outfit-lab folder> --pack <pack name>
 ```
 
-**From a SpriteMotion 3D build job:** `uopack from-job` is coming. It will read the job through SpriteMotion's
-transfer-artifact reader and produce a uopack folder like the ones above.
+**From a SpriteMotion 3D build job.** Export the finished job as a transfer artifact first. This runs in your
+SpriteMotion checkout and only reads the job:
+
+```powershell
+launchers\pipeline\transfer-export.bat --job <SpriteMotion job folder> --out <new empty folder>
+```
+
+(`launchers/pipeline/transfer-export.sh` on Linux; both call `tools/transfer-export/run.py`.) The artifact is a
+`transfer.json` plus one cropped PNG per stored frame. The exporter reads it back with `spritemotion.transfer.read`
+before it reports success, so a broken export fails here, not in GUO. `--source-redistribution` and
+`--rendered-redistribution` (`public`, `private`, `restricted`, default `unknown`) record what may be shared; the
+job does not know, so say it when you know. The format is in
+[docs/transfer-artifact.md](https://github.com/DatMoshu/SpriteMotion/blob/main/docs/transfer-artifact.md).
+
+The next step, `uopack from-job <artifact folder>`, will turn that artifact into a uopack folder like the ones above.
+It is planned on the GUO side, not yet scheduled; until it exists, keep the artifact and stage through the `.vd` route.
 
 ### 4. Verify and load
 

@@ -9,10 +9,12 @@ Source: [tools/uo-content/README.md](https://github.com/DatMoshu/SpriteMotion/bl
 
 ## The model it renders with
 
-The pipeline uses **UO_Model3D v13 by Levy**, installed with `pipeline.py setup --source <folder>` (see
-[Installation](Installation)). The October 2026 update is supported: the same body topology, a **112-bone** rig
-`UO_Rig` (v13's 108 plus `weapon1h.R`, `axe2h.L`, `bow.L`, `polearm.L`), new lighting and a renderer with a native
-256x256 canvas.
+The pipeline uses **UO_Model3D by Levy** ([Kserian/UO_Model3D](https://github.com/Kserian/UO_Model3D), vendored at
+commit e9544f6 since 2026-10-09), installed with `pipeline.py setup --source <folder>` (see
+[Installation](Installation)). It has the same body topology as v13, a **54-bone** rig `UO_Rig` (the twist, toe,
+skirt and cloak chains were removed upstream; weapon, shield and finger bones stay), the action 17 arm fix, and a
+renderer with cloth simulation and a native 256x256 canvas. The build checks the bones it needs by name, so older
+108/112-bone copies still load.
 
 | Constant | Value |
 |---|---|
