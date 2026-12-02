@@ -10,7 +10,7 @@ build). The older reconstruction workflow has extra steps at the end.
 | **Your own Ultima Online client files** (legally obtained) | Sprite extraction (original reference sprites), client staging, the outfit lab, region masks and the client-dependent test | `SPRITEMOTION_UO_SOURCE` = your UO client folder (with `anim.mul` / `anim.idx`) |
 | **UO_Model3D source folder, v13** (by **Levy**), obtained separately | The canonical body, rig, 35 actions and reference renderer used by every UO build | Installed once with `tools/uo-content/pipeline.py setup --source <folder>` |
 | **Blender 4.2+** (4.2 LTS and 5.2 LTS tested; 5.2 LTS recommended for new work) | Fit Lab export, all rendering and VD output | `SPRITEMOTION_BLENDER`, else the newest install under Program Files |
-| **Python 3.10+** | Everything | On `PATH`; the project venv goes in `.venvs/spritemotion/` |
+| **Python 3.10+** | Everything | On `PATH`. The checkout environment is created outside the repository by `tools/worktree-venv/run.py` |
 | Godot 4.7 (optional) | Only for the [Sprite Pose Editor](Sprite-Pose-Editor) | `tools/godot/`, downloaded by `launchers\pipeline\0-setup.bat` |
 
 > **No game data is included.** SpriteMotion never ships UO client files, extracted sprites, the canonical body
@@ -24,21 +24,19 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/DatMoshu/SpriteMotion.git
 cd SpriteMotion
-py -3 -m venv .venvs/spritemotion
-.venvs/spritemotion/Scripts/python.exe -m pip install -e ".[test]"
+python tools/worktree-venv/run.py
 ```
-
-Linux / macOS:
 
 ```sh
 git clone https://github.com/DatMoshu/SpriteMotion.git
 cd SpriteMotion
-python3 -m venv .venvs/spritemotion
-.venvs/spritemotion/bin/python -m pip install -e ".[test]"
+python3 tools/worktree-venv/run.py
 ```
 
-The package lives in `common/` and imports as `spritemotion`. Its runtime dependencies are only NumPy and Pillow;
-`[test]` adds pytest and jsonschema.
+The package lives in `common/` and imports as `spritemotion`. Its runtime dependencies are NumPy, Pillow and SciPy;
+`[test]` adds pytest and jsonschema. The environment is stored outside the checkout (override the folder with
+`SPRITEMOTION_WORK_ROOT`). Content Studio rejects a Python that lives inside the repository. The command prints
+the interpreter it created; the Windows and shell launchers pick that interpreter up automatically.
 
 ## 2. Point SpriteMotion at your UO client
 
@@ -73,7 +71,7 @@ The current UO equipment workflow is built on **UO_Model3D v13 by Levy**: the sh
 The model and its artwork are **not** in this repository; obtain the source folder separately and extract it.
 
 ```powershell
-.venvs/spritemotion/Scripts/python.exe tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
+python tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
 ```
 
 This installs the scene and its reviewed tools into `workspace/ultima-online/canonical-model`, keeping source hashes
@@ -108,9 +106,8 @@ Individual launchers:
 | `launchers\editor\fit-lab.bat <pack>` | `sh launchers/editor/fit-lab.sh <pack>` | Fit Lab, port 8774 |
 | `launchers\editor\workbench.bat [pack]` | `sh launchers/editor/workbench.sh [pack]` | Both |
 
-The shell launchers use `.venvs/spritemotion/bin/python`, then `python3`; set `SPRITEMOTION_PYTHON` to override.
-They can be run with `sh` without changing file permissions. Without the venv you can also run
-`python tools/uo-content/studio.py` directly.
+Launchers use the interpreter from `tools/worktree-venv/run.py`. Set `SPRITEMOTION_PYTHON` to override.
+Shell launchers can be run with `sh` without changing file permissions.
 
 ## All settings
 
@@ -121,7 +118,7 @@ built-in default. `config.bat` is the only launcher file you should edit.
 |---|---|---|
 | `SPRITEMOTION_UO_SOURCE` | none | Your UO client folder |
 | `SPRITEMOTION_BLENDER` | newest Blender under Program Files | Blender executable |
-| `SPRITEMOTION_PYTHON` | `.venvs\spritemotion\Scripts\python.exe` | Python for the launchers |
+| `SPRITEMOTION_PYTHON` | the checkout environment from `tools/worktree-venv/run.py` | Python for the launchers |
 | `SPRITEMOTION_FIT_PACK` | none | Default pack for Fit Lab and the workbench |
 | `SPRITEMOTION_SIDECAR` | `../SpriteMotion-Sidecar` | Local folder for licensed pack mappings and scripts (never pushed) |
 | `SPRITEMOTION_GODOT` | `tools\godot\Godot_v4.7-stable_win64.exe` | Godot for the Sprite Pose Editor |
@@ -145,7 +142,7 @@ On other platforms run `python tools/godot/fetch.py` for Godot.
 ## Verify the install
 
 ```powershell
-.venvs\spritemotion\Scripts\python.exe -m pytest -q
+launchers\dev\all-gates.bat
 ```
 
 Blender tests run when Blender is found; the UO extraction test runs only when `SPRITEMOTION_UO_SOURCE` is set.

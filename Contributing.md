@@ -13,8 +13,7 @@ this page is the practical version.
 ```powershell
 git clone https://github.com/DatMoshu/SpriteMotion.git
 cd SpriteMotion
-py -3 -m venv .venvs/spritemotion
-.venvs/spritemotion/Scripts/python.exe -m pip install -e ".[test]"
+python tools/worktree-venv/run.py
 ```
 
 For anything that renders you also need Blender and the UO_Model3D v13 setup; for anything that reads the client,
@@ -25,9 +24,7 @@ For anything that renders you also need Blender and the UO_Model3D v13 setup; fo
 Run these before you open a pull request:
 
 ```powershell
-.venvs\spritemotion\Scripts\python.exe -m pytest -q
-cd games\ultima-online\outfit-lab; ..\..\..\.venvs\spritemotion\Scripts\python.exe -m unittest -q
-python tools/agents/run.py --check
+launchers\dev\all-gates.bat
 ```
 
 1. **pytest**: unit, integration and repository-guard tests. Blender tests run when Blender is found; the UO test
@@ -79,7 +76,7 @@ Annotations (2D joints on sprite frames) are the main shared asset of the recons
    joint.
 3. Promote reviewed corrections into the bundle:
    ```bat
-   .venvs\spritemotion\Scripts\python -m spritemotion promote workspace\ultima-online\body-400 ^
+   python -m spritemotion promote workspace\ultima-online\body-400 ^
        --bundle games\ultima-online\annotations\body-400 --sequences action-000
    ```
 4. Run `python -m spritemotion validate` and the tests, then open a PR saying which sequences and directions you

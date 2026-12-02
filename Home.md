@@ -46,9 +46,8 @@ the new weapon bones, and an in-game test in a real client. Details and status p
 ```powershell
 git clone https://github.com/DatMoshu/SpriteMotion.git
 cd SpriteMotion
-py -3 -m venv .venvs/spritemotion
-.venvs/spritemotion/Scripts/python.exe -m pip install -e ".[test]"
-.venvs/spritemotion/Scripts/python.exe tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
+python tools/worktree-venv/run.py
+python tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
 launchers/editor/workbench.bat cc0-starter
 ```
 

@@ -8,14 +8,14 @@ The [FAQ](FAQ) lists individual errors and their fixes. This guide is the order 
 ## Prerequisites
 
 - A terminal in the repository root.
-- The Python environment from [Installation](Installation) (`.venvs\spritemotion`).
+- The Python environment from [Installation](Installation) (`python tools/worktree-venv/run.py`).
 
 ## Steps
 
 ### 1. Run the test suite
 
 ```powershell
-.venvs\spritemotion\Scripts\python.exe -m pytest -q
+launchers\dev\all-gates.bat
 ```
 
 Or `launchers\dev\run-tests.bat`. This checks schemas, tools and, when Blender is found, headless Blender runs.
