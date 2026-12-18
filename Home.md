@@ -1,62 +1,48 @@
 # SpriteMotion
 
-**Make new Ultima Online equipment that animates like the original: drop in a 3D model, fit it on the classic body, get client-ready sprites for all 35 actions and 8 directions.**
+**Author new equipment for Ultima Online's classic 2D characters: fit a 3D item on the animated UO body, render it
+in Blender, and get client-ready frames for every action and facing.**
 
-![Fit Lab: a CC0 vest walking through all 8 facings, seen from the orbit, front, side and back views](images/fit-lab-vest-quad.gif)
+![A CC0 starter outfit on Levy's UO body, rendered by SpriteMotion: the walk in the five stored directions](images/outfit-walk-5dir.gif)
 
-[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4): the whole lab while the walk turns through all 8 facings.
+SpriteMotion is a local, MIT-licensed toolkit. You bring a 3D item, a template or a mapped asset-pack part. You
+place it on the animated UO body in a browser, and Blender renders transparent equipment frames, a UOFiddler `.vd`
+file and client import packages. Everything stays on your machine.
 
-SpriteMotion is a local, MIT-licensed content-authoring toolkit for the classic 2D Ultima Online client. You bring
-a 3D item (or a mapped asset pack), place it on the animated UO body in a browser, and Blender renders transparent
-equipment frames, a UOFiddler `.vd` file and client import packages. Your models, game data and generated content
-stay on your machine.
+> **Status: development preview (0.2.0, unreleased).** The authoring path works end to end. Coverage of every
+> action, facing and slot, and in-game validation, are still open. See the [UO Parity Roadmap](UO-Parity-Roadmap).
 
-> **Status: public development preview.** The tools are available now, but fitting and rendering still
-> need broader animation coverage and in-game validation. This is not a one-click installer, and there is no
-> guarantee yet that every item fits every animation. See [UO Parity Roadmap](UO-Parity-Roadmap).
+## Start here
 
-## What works today
-
-| Area | State |
-|---|---|
-| [Content Studio](Content-Studio) | Import GLB/FBX/STL/BLEND items or pick a bundled CC0 starter, build a 5-action preview or a full 35-action build, review all 8 facings, download VD and import packages. |
-| [Fit Lab](Fit-Lab) | Live 3D body through the UO camera, per-slot offset/rotation/scale/binding, scoped corrections per item, group, action and direction, body hiding under clothes, Blender render pane, undo/redo with 100-step history, autosave and 3 recoverable disk saves. |
-| [Blender Build Pipeline](Blender-Build-Pipeline) | 256x256 canvas with anchor (128,192), independent VD alpha/anchor validation, selective rebuilds that leave untouched blocks byte-identical. |
-| Client staging | Patched **copies** of `anim.mul`/`anim.idx`, `art.mul`, tiledata and a cosmetic ModernUO/ServUO item class. Your source client is never modified. |
-| [CC0 starter equipment](Gallery) | Bundled, audited CC0 examples covering all 25 UO layer routes. |
-| [Sprite Pose Editor](Sprite-Pose-Editor) | The original reconstruction workflow: annotate sprites, fit a rig, render, compare. |
-
-## What "parity" still needs
-
-The goal is equipment indistinguishable in motion from original UO art. Still open: a full acceptance matrix
-(three items per slot across all 35 actions), a complete multi-layer outfit, mounted poses, cloaks and weapons on
-the new weapon bones, and an in-game test in a real client. Details and status per action group:
-[UO Parity Roadmap](UO-Parity-Roadmap).
-
-## Quickstart (Windows)
-
-> **You need your own, legally obtained Ultima Online client files.** SpriteMotion ships no game data. Set
-> `SPRITEMOTION_UO_SOURCE` to your UO client folder (the one with `anim.mul` / `anim.idx`), either in
-> `launchers\_shared\config.bat` or as an environment variable. Without it, sprite extraction (original reference
-> sprites), client staging and the outfit lab will not work.
->
-> You also need the **UO_Model3D** source folder (v13, created by **Levy**), obtained separately, plus
-> **Blender 4.2+** (`SPRITEMOTION_BLENDER` if not auto-detected) and **Python 3.10+**.
+1. **[Installation](Installation):** requirements, environment, body setup and every setting.
+2. **[Quick Tour: Workbench](Quick-Tour-Workbench):** your first build and review.
+3. **[Gallery](Gallery):** what the tools and their output look like today.
 
 ```powershell
 git clone https://github.com/DatMoshu/SpriteMotion.git
 cd SpriteMotion
+git lfs install; git lfs pull
 python tools/worktree-venv/run.py
-python tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
-launchers/editor/workbench.bat cc0-starter
+python tools/uo-content/pipeline.py setup --source third_party/UO_Model3D_v13
+launchers\editor\workbench.bat cc0-starter
 ```
 
-Content Studio opens at http://127.0.0.1:8772 and Fit Lab at http://127.0.0.1:8774. Full walkthrough, Linux/macOS
-notes and every setting: [Installation](Installation), then [Quick Tour: Workbench](Quick-Tour-Workbench).
+Content Studio opens at `http://127.0.0.1:8772` and Fit Lab at `http://127.0.0.1:8774`. You need Python 3.10+,
+Blender 4.2+ and Git LFS. Client staging and original-sprite reference views also need your own UO client
+(`SPRITEMOTION_UO_SOURCE`).
+
+## What works today
+
+| Component | What it does |
+|---|---|
+| [Content Studio](Content-Studio) | Import GLB/FBX/STL/BLEND items or pick a CC0 starter; build a 5-action preview or all 35 actions; review all 8 facings; download VD and import packages |
+| [Fit Lab](Fit-Lab) | Live 3D body through the UO camera; per-slot offset, rotation, scale and binding; scoped corrections; body hiding under clothes; Blender render pane; undo, history and autosave |
+| [Blender Build Pipeline](Blender-Build-Pipeline) | 256×256 canvas, anchor (128,192); independent VD alpha and anchor validation; selective rebuilds that leave untouched blocks byte-identical |
+| Client staging | Patched **copies** of `anim.mul`/`anim.idx`, `art.mul`, tiledata and a cosmetic ModernUO/ServUO item class. Your client is never modified |
+| [CC0 starter equipment](Gallery) | Audited CC0 examples for all 25 UO layer routes |
+| [Sprite Pose Editor](Sprite-Pose-Editor) | The earlier reconstruction workflow: annotate sprites, fit a rig, render, compare |
 
 ## Guides
-
-Step-by-step, per task: goal, prerequisites, exact commands, expected output and common mistakes.
 
 | Guide | Use it when |
 |---|---|
@@ -66,21 +52,18 @@ Step-by-step, per task: goal, prerequisites, exact commands, expected output and
 | [Troubleshoot a failing step](Guide-Troubleshooting) | something fails and you don't know which part |
 | [Take content into GUO](Guide-Export-to-GUO) | you want SpriteMotion content staged for the GUO client and a private shard |
 
-## Quick links
+Reference: [Architecture](Architecture) · [Data Contracts](Data-Contracts) · [Asset Packs](Asset-Packs) ·
+[Glossary](Glossary) · [FAQ](FAQ)
 
-| Get started | Use the tools | Under the hood | Help out |
-|---|---|---|---|
-| [Installation](Installation) | [Content Studio](Content-Studio) | [Architecture](Architecture) | [Contributing](Contributing) |
-| [Quick Tour: Workbench](Quick-Tour-Workbench) | [Fit Lab](Fit-Lab) | [Data Contracts](Data-Contracts) | [UO Parity Roadmap](UO-Parity-Roadmap) |
-| [Gallery](Gallery) | [Blender Build Pipeline](Blender-Build-Pipeline) | [Asset Packs](Asset-Packs) | [FAQ](FAQ) |
-| [Glossary](Glossary) | [Sprite Pose Editor](Sprite-Pose-Editor) | | |
+## Contributing
 
-## We're looking for contributors
+The open problem is parity: every action, every facing, every slot, working in a real classic client. Useful help
+ranges from Blender and Python rigging to web UI fixes, UO file-format knowledge, CC0 3D items, Linux and macOS
+testing, and equipping items on your own test shard. Start with [Contributing](Contributing), pick an item from the
+[roadmap](UO-Parity-Roadmap), and say hello in
+[Discussions](https://github.com/DatMoshu/SpriteMotion/discussions).
 
-> SpriteMotion is a small project with a big target: every action, every facing, every slot, working in a real
-> classic client. Useful help ranges from Blender/Python rigging work and web UI fixes to UO file-format knowledge,
-> CC0 3D items, testing on Linux/macOS and equipping items on your own test shard.
->
-> Start with [Contributing](Contributing), pick an open item from the [roadmap](UO-Parity-Roadmap), and say hello in
-> [Discussions](https://github.com/DatMoshu/SpriteMotion/discussions) or the
-> [issue tracker](https://github.com/DatMoshu/SpriteMotion/issues).
+## Credits
+
+The UO body is **UO_Model3D v13 by Levy** ([Kserian/UO_Model3D](https://github.com/Kserian/UO_Model3D)), included
+with permission. CC0 starter items come from [Quaternius](https://quaternius.com/) and [Kenney](https://kenney.nl/).

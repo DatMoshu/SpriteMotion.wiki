@@ -14,9 +14,10 @@ folders; the shared layer knows nothing about any game.
 | `launchers/` | Windows `.bat` (and some `.sh`) launchers grouped by job; every one calls `launchers/_shared/common.bat` first |
 | `examples/` | Redistributable content: the procedural sample character, the CC0 starter equipment, a fictional asset-pack mapping |
 | `tests/` | pytest suites, including repository guards |
-| `workspace/`, `outputs/` | **Ignored.** Extracted frames, installed model, jobs, renders, lab data |
+| `third_party/` | UO_Model3D v13 by Levy, vendored with permission |
+| `workspace/`, `outputs/` | **Ignored.** Extracted frames and Fit Lab exports. Jobs and the installed model live under `SPRITEMOTION_WORK_ROOT` |
 
-Outside the repository: your UO client (`SPRITEMOTION_UO_SOURCE`), the UO_Model3D source, Blender
+Outside the repository: your UO client (`SPRITEMOTION_UO_SOURCE`), generated work (`SPRITEMOTION_WORK_ROOT`), Blender
 (`SPRITEMOTION_BLENDER`) and the private sidecar for licensed packs (`SPRITEMOTION_SIDECAR`).
 
 ## Code dependencies
@@ -73,7 +74,7 @@ flowchart LR
     UOM[UO_Model3D v13 source]
     UOC[(Your UO client)]
   end
-  subgraph canon["workspace/ultima-online/canonical-model"]
+  subgraph canon["WORK_ROOT/inputs/canonical-model"]
     BODY[UO_Body_0x190.blend + UO_Rig]
   end
   UOM -->|pipeline.py setup| BODY

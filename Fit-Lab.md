@@ -4,13 +4,8 @@ Fit Lab shows equipment parts on the **animated UO body through the UO camera**,
 slot's fit, hides body faces under clothes to stop poke-through, and renders the real Blender output beside the live
 preview.
 
-![Fit Lab tour: the walk turning through all 8 facings](images/fit-lab-tour.gif)
+![Fit Lab 2×2 view: the CC0 outfit walking, facing down-left then up-right](images/fit-lab-outfit-quad.gif)
 
-[▶ Watch the Fit Lab tour (MP4)](videos/fit-lab-tour.mp4)
-
-> **New look, facing ring and 2×2 view:** the screenshots on this page show the DirectorDeck-styled Fit Lab from
-> [PR #19](https://github.com/DatMoshu/SpriteMotion/pull/19) (pending merge). Until it is merged, `main` has the previous styling, the old direction ring and the
-> single 3D view; everything else on this page already applies.
 
 Step by step: [Guide: Fit a slot in Fit Lab](Guide-Fit-Lab-Workflow). Source guide: [tools/fit-lab/README.md](https://github.com/DatMoshu/SpriteMotion/blob/main/tools/fit-lab/README.md).
 
@@ -47,14 +42,12 @@ each step turns 45° clockwise (1 down-left, 2 left, 3 up-left, 4 away, 5 up-rig
 and the label beside the ring show the current facing. Click a number, or focus the ring and use the arrow keys to turn
 one step. Dashed 5–7 are mirrored from 3–1, as in the client.
 
-![Front and back views of a CC0 vest during the walk](images/fit-lab-front-back.gif)
-
 **1 view / 2×2** (remembered per browser) switches the 3D pane between the orbit view and four views: the orbit view
 plus fixed **Front**, **Side** and **Back** views that turn with the character, so Front always shows the face. Use it
 to check a garment from every side while you adjust one slider. The animation, hidden-face overlay and item visibility
 apply to all four.
 
-![2×2 view while fitting the vest](images/fit-lab-quad-view.png)
+![2×2 view on the Cloak slot, with the rest of the outfit kept visible](images/fit-lab-slot-cloak.png)
 
 ## Fit tab
 
@@ -70,7 +63,7 @@ apply to all four.
 **Front/back depth** changes only the rest-pose front-to-back size (Blender Y), before rotation. Use it for a
 shallow torso shell instead of raising Scale and widening the shoulders.
 
-![Hidden body faces (red) under the sleeves, from all four sides](images/fit-lab-hidden-faces.png)
+![Hidden body faces (red) under the shirt, from all four sides](images/fit-lab-hidden-faces.png)
 
 ## Corrections tab: scoped fixes
 

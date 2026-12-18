@@ -5,7 +5,7 @@ and your Fit Lab adjustments, to transparent PNGs, a UOFiddler `.vd` and an impo
 
 Reference: [Blender Build Pipeline](Blender-Build-Pipeline) (what each stage does) and [Content Studio](Content-Studio).
 
-![Rendered robe frames cycling through the 8 facings](images/studio-review.gif)
+![Rendered outfit frames: the walk in the five stored directions](images/outfit-walk-5dir.gif)
 
 ## Prerequisites
 
@@ -14,10 +14,10 @@ Reference: [Blender Build Pipeline](Blender-Build-Pipeline) (what each stage doe
 - **The canonical body.** Install UO_Model3D v13 (by Levy) once:
 
   ```powershell
-  python tools/uo-content/pipeline.py setup --source <extracted-UO_Model3D-folder>
+  python tools/uo-content/pipeline.py setup --source third_party/UO_Model3D_v13
   ```
 
-  This copies the scene and its reviewed render, bind and VD tools into `workspace/ultima-online/canonical-model`,
+  This copies the scene and its reviewed render, bind and VD tools into `<SPRITEMOTION_WORK_ROOT>/inputs/canonical-model`,
   keeping source hashes and attribution. Don't run it while builds are active.
 - **An item:** a bundled CC0 starter, your own GLB/FBX/STL/BLEND, or a part from a mapped asset pack
   ([Asset Packs](Asset-Packs)).
@@ -40,7 +40,7 @@ Reference: [Blender Build Pipeline](Blender-Build-Pipeline) (what each stage doe
 | Preset | Content Studio | Fit Lab Render tab | Renders |
 |---|---|---|---|
 | Current animation | none | *Current animation* | 1 action × 5 directions |
-| Preview | *Preview · 5 actions* | *Preview: 5 animations* | actions 0 walk, 4 idle, 9 one-handed slash, 22 death forward, 25 mounted idle |
+| Preview | *Preview · 5 actions* | *Preview: 5 animations* | actions 0 walk, 4 idle, 9 one-handed slash, 22 death backward, 25 mounted idle |
 | Full | *Game export · all 35* | *All 35 animations* | 35 actions × 5 directions = 175 blocks, 1,050 frames |
 
 Start with a preview; build full only when the preview is right.
@@ -89,7 +89,7 @@ renderer, source meshes or palette changed; build fresh then.
 
 ## Expected output
 
-Each job folder, `workspace/ultima-online/content-studio/jobs/<id>/`, contains:
+Each job folder, `<SPRITEMOTION_WORK_ROOT>/content-studio/jobs/<id>/`, contains:
 
 | File | Use |
 |---|---|

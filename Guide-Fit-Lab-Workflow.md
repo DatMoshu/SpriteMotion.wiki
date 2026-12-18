@@ -6,10 +6,7 @@ uses.
 
 Reference for each control: [Fit Lab](Fit-Lab). The same lab drives the [Blender render guide](Guide-Blender-Render-End-to-End).
 
-![Fit Lab tour: the walk turning through all 8 facings](images/fit-lab-tour.gif)
-
-> The facing ring and the **1 view / 2×2** switch in these screenshots come from
-> [PR #19](https://github.com/DatMoshu/SpriteMotion/pull/19) (pending merge). Everything else applies to `main` today.
+![Fit Lab 2×2 view: the CC0 outfit walking, facing down-left then up-right](images/fit-lab-outfit-quad.gif)
 
 ## Prerequisites
 
@@ -46,7 +43,7 @@ Switch the 3D pane to **2×2**: the orbit view plus fixed **Front**, **Side** an
 character. Press **Play**, then step the **facing ring**: each number sits where the character faces on screen
 (0 faces you, then 45° clockwise per step), and the arrow keys turn one step.
 
-![2×2 view while fitting the vest](images/fit-lab-quad-view.png)
+![2×2 view while fitting the shirt, with the rest of the outfit kept visible](images/fit-lab-overview.png)
 
 ### 3. Set the slot fit
 
@@ -69,7 +66,7 @@ A slider drag is one undo step. Saves happen 800 ms after you stop (**Saved to d
 In **Hide body under this slot**, keep it on for garments. **Outward** and **Inward** set how close a body face must
 be to the item to be hidden. Turn on **Hidden faces** to see them in red, from all four sides in 2×2.
 
-![Hidden body faces in red under the sleeves](images/fit-lab-hidden-faces.png)
+![Hidden body faces in red under the shirt](images/fit-lab-hidden-faces.png)
 
 Hiding too much shows gaps where the body should be visible (wrists, neck); hiding too little lets the body poke
 through and cut holes in the item sprite.
@@ -80,7 +77,7 @@ On the **Measure** tab, tick the animations to check and click **Measure slot**.
 through each item over every frame in 5 directions. The first run is the baseline; later runs show the change
 (green is better). Turn on **Poke pixels** under the slot previews to see them in magenta.
 
-![Measure results for the robe](images/fit-lab-measure-results.png)
+![Measure results for the shirt](images/fit-lab-measure-results.png)
 
 Compare counts between runs; don't read them as absolutes (the renderer's holdout margin and push-out aren't
 modelled, so they run high).

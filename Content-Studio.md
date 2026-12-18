@@ -58,7 +58,7 @@ is assumed.
 
 | Mode | Actions | Frames |
 |---|---|---|
-| **Preview · 5 actions** | 0 walk, 4 idle, 9 one-handed slash, 22 death forward, 25 mounted idle; 5 stored directions | 25 blocks |
+| **Preview · 5 actions** | 0 walk, 4 idle, 9 one-handed slash, 22 death backward, 25 mounted idle; 5 stored directions | 25 blocks |
 | **Game export · all 35** | All 35 actions, 5 stored directions | 175 blocks, 1,050 frames |
 
 Jobs run serially and never mix frames from earlier designs. Review shows eight facings by mirroring three stored
@@ -81,7 +81,7 @@ and the input hash. Fit-aware settings (`fit_item`, `fit_adjustments`, `actions`
 
 ## Outputs
 
-Each job lives in `workspace/ultima-online/content-studio/jobs/<id>/`:
+Each job lives in `<SPRITEMOTION_WORK_ROOT>/content-studio/jobs/<id>/`:
 
 | File | Use |
 |---|---|

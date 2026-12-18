@@ -8,14 +8,14 @@ build). The older reconstruction workflow has extra steps at the end.
 | Requirement | Why | How SpriteMotion finds it |
 |---|---|---|
 | **Your own Ultima Online client files** (legally obtained) | Sprite extraction (original reference sprites), client staging, the outfit lab, region masks and the client-dependent test | `SPRITEMOTION_UO_SOURCE` = your UO client folder (with `anim.mul` / `anim.idx`) |
-| **UO_Model3D source folder, v13** (by **Levy**), obtained separately | The canonical body, rig, 35 actions and reference renderer used by every UO build | Installed once with `tools/uo-content/pipeline.py setup --source <folder>` |
+| **UO_Model3D v13** (by **Levy**), vendored in `third_party/UO_Model3D_v13` | The canonical body, rig, 35 actions and reference renderer used by every UO build | Installed once with `tools/uo-content/pipeline.py setup --source third_party/UO_Model3D_v13` |
 | **Blender 4.2+** (4.2 LTS and 5.2 LTS tested; 5.2 LTS recommended for new work) | Fit Lab export, all rendering and VD output | `SPRITEMOTION_BLENDER`, else the newest install under Program Files |
 | **Python 3.10+** | Everything | On `PATH`. The checkout environment is created outside the repository by `tools/worktree-venv/run.py` |
 | Godot 4.7 (optional) | Only for the [Sprite Pose Editor](Sprite-Pose-Editor) | `tools/godot/`, downloaded by `launchers\pipeline\0-setup.bat` |
 
-> **No game data is included.** SpriteMotion never ships UO client files, extracted sprites, the canonical body
-> scene, commercial asset packs or generated game content. Everything you extract or render stays in the ignored
-> `workspace/` and `outputs/` folders on your machine.
+> **No game data is included.** SpriteMotion never ships UO client files, extracted sprites, commercial asset
+> packs or generated game content. The vendored body has all original-client data stripped. Builds and renders are
+> written outside the checkout, under `SPRITEMOTION_WORK_ROOT` (see [Local storage](https://github.com/DatMoshu/SpriteMotion/blob/main/docs/local-storage.md)).
 
 ## 1. Clone and create the Python environment
 
@@ -67,14 +67,15 @@ Nothing is copied from the client into the repository.
 ## 3. Install the UO_Model3D body (v13)
 
 The current UO equipment workflow is built on **UO_Model3D v13 by Levy**: the shared body
-(`UO_Body_0x190.blend`), its 112-bone rig `UO_Rig`, the 35 original actions and the reference render/bind/VD tools.
-The model and its artwork are **not** in this repository; obtain the source folder separately and extract it.
+(`UO_Body_0x190.blend`), its 54-bone rig `UO_Rig`, the 35 original actions and the reference render/bind/VD tools.
+It is vendored in `third_party/UO_Model3D_v13` (upstream commit `b212cee`, shared with the author's permission) and
+fetched by `git lfs pull`.
 
 ```powershell
-python tools/uo-content/pipeline.py setup --source "<extracted-UO_Model3D-folder>"
+python tools/uo-content/pipeline.py setup --source third_party/UO_Model3D_v13
 ```
 
-This installs the scene and its reviewed tools into `workspace/ultima-online/canonical-model`, keeping source hashes
+This installs the scene and its reviewed tools into `<SPRITEMOTION_WORK_ROOT>/inputs/canonical-model`, keeping source hashes
 and attribution. It does not use the older v12 archive. Do not run setup while builds are active. Re-running setup
 with another source folder is also how you roll back to an earlier model version.
 

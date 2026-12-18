@@ -85,7 +85,7 @@ renderer. SpriteMotion's canonical body, installed with `pipeline.py setup --sou
 **112 bones** — The October 2026 update of the v13 rig `UO_Rig`: v13's 108 bones plus `weapon1h.R`, `axe2h.L`,
 `bow.L` and `polearm.L` for weapons.
 
-**Canonical model** — The installed body scene in `workspace/ultima-online/canonical-model`.
+**Canonical model** — The installed body scene in `<SPRITEMOTION_WORK_ROOT>/inputs/canonical-model`.
 
 ## SpriteMotion
 
@@ -101,7 +101,7 @@ Fit Lab loads. `cc0-starter` is the bundled pack.
 **Sidecar** — A local folder (`SPRITEMOTION_SIDECAR`, default `../SpriteMotion-Sidecar`) for licensed pack mappings,
 scripts and outputs. Never pushed.
 
-**Job** — One build under `workspace/ultima-online/content-studio/jobs/<id>`, with frozen settings and fingerprints.
+**Job** — One build under `<SPRITEMOTION_WORK_ROOT>/content-studio/jobs/<id>`, with frozen settings and fingerprints.
 
 **Annotations, estimates, corrections** — 2D joint positions on sprite frames. Estimates are read-only starting
 points; corrections are what a person edited or approved. Rig projections are never independent evidence.

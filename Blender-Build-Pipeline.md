@@ -10,7 +10,7 @@ Source: [tools/uo-content/README.md](https://github.com/DatMoshu/SpriteMotion/bl
 ## The model it renders with
 
 The pipeline uses **UO_Model3D by Levy** ([Kserian/UO_Model3D](https://github.com/Kserian/UO_Model3D), vendored at
-commit e9544f6 since 2026-10-09), installed with `pipeline.py setup --source <folder>` (see
+commit b212cee, v13.5), installed with `pipeline.py setup --source third_party/UO_Model3D_v13` (see
 [Installation](Installation)). It has the same body topology as v13, a **54-bone** rig `UO_Rig` (the twist, toe,
 skirt and cloak chains were removed upstream; weapon, shield and finger bones stay), the action 17 arm fix, and a
 renderer with cloth simulation and a native 256x256 canvas. The build checks the bones it needs by name, so older
@@ -71,7 +71,7 @@ build (`render_fingerprint` and `source_fingerprints` are recorded per job). Mak
 
 ## Outputs
 
-`workspace/ultima-online/content-studio/jobs/<id>/` holds `item.blend`, `item.vd`, `render/clothing/` PNGs,
+`<SPRITEMOTION_WORK_ROOT>/content-studio/jobs/<id>/` holds `item.blend`, `item.vd`, `render/clothing/` PNGs,
 `review/` atlases and viewer, `inventory.png`, `contact-sheet.png`, `validation.json`, scene settings, input
 provenance and `import-package.zip`.
 

@@ -67,7 +67,7 @@ python tools/fit-lab/run.py serve --pack <pack> --port 8790
 
 ### 5. Read the job folder
 
-Every build has `workspace/ultima-online/content-studio/jobs/<id>/`:
+Every build has `<SPRITEMOTION_WORK_ROOT>/content-studio/jobs/<id>/`:
 
 | File | Tells you |
 |---|---|

@@ -18,7 +18,7 @@ Status reflects what the repository docs record as verified (as of October 2026)
   Blender builds.
 - Torso-aware back-attachment masking, separate clothing masking, per-part body hiding under clothes.
 - Lab builds and selective rebuilds: untouched VD blocks stay byte-identical; mixed-version rebuilds are refused.
-- The October 2026 UO_Model3D update: 112-bone rig, native 256x256 canvas, anchor (128,192).
+- UO_Model3D v13.5 (b212cee): 54-bone rig, native 256x256 canvas, anchor (128,192), cloth simulation for robes.
 - CC0 starter equipment for all 25 UO layer routes.
 
 ## Render acceptance gates

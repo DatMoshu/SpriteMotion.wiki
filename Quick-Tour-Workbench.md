@@ -36,18 +36,18 @@ work in the current tool stays where it is.
 ![Content Studio with a starter selected](images/studio-starter-selected.png)
 
 1. In **Create an item**, open **Bundled CC0 starter — UO layer** and choose an entry, for example
-   `22. OuterTorso — robe (animated)`. **Download source GLB** gives you the model itself.
+   `20. Cloak — cloak (animated)`. **Download source GLB** gives you the model itself.
 2. Leave **Build** on **Preview · 5 actions**.
 3. Click **Build item**.
 
-A preview build renders actions 0 (walk), 4 (idle), 9 (one-handed slash), 22 (death forward) and 25 (mounted idle)
+A preview build renders actions 0 (walk), 4 (idle), 9 (one-handed slash), 22 (death backward) and 25 (mounted idle)
 in the five stored directions. Jobs run one at a time. The finished job appears under **Builds**.
 
 ## 3. Review the animation
 
-![Robe frames cycling directions](images/studio-review.gif)
+![Rendered outfit frames: the walk in the five stored directions](images/outfit-walk-5dir.gif)
 
-[▶ Watch the Content Studio review (MP4)](videos/studio-review.mp4)
+*Every piece of a CC0 outfit built this way and stacked in client layer order with `tools/whole-outfit`.*
 
 Click **Review** on the job. Pick an action and a direction (all 8 facings: three are mirrored from stored views, as
 in the client), play or scrub, and toggle **Original body** and **New item**. Review playback speed is not

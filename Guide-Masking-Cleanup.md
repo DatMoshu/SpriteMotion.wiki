@@ -6,7 +6,7 @@ correctly hidden where the body is in front of it (a far bracer behind the torso
 Reference: [Fit Lab](Fit-Lab), [Blender Build Pipeline](Blender-Build-Pipeline), and the design note
 [body occlusion](https://github.com/DatMoshu/SpriteMotion/blob/main/docs/body-occlusion.md).
 
-![Slot preview with Hide body off and on (animated previews, so the frames differ)](images/masking-hide-before-after.png)
+![Hidden body faces (red) under the shirt, from all four sides](images/fit-lab-hidden-faces.png)
 
 ## How masking works
 
