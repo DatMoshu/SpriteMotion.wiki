@@ -6,7 +6,7 @@ correctly hidden where the body is in front of it (a far bracer behind the torso
 Reference: [Fit Lab](Fit-Lab), [Blender Build Pipeline](Blender-Build-Pipeline), and the design note
 [body occlusion](https://github.com/DatMoshu/SpriteMotion/blob/main/docs/body-occlusion.md).
 
-![Hidden body faces (red) under the shirt, from all four sides](images/fit-lab-hidden-faces.png)
+![Hidden faces switched on: 1,911 body faces under the shirt are hidden and no red shows through](images/fit-lab-hidden-faces.png)
 
 ## How masking works
 
@@ -21,11 +21,14 @@ The occlusion modes:
 
 | Mode (saved value) | Use for | Behaviour |
 |---|---|---|
-| *Clothing: limbs/head* (`clothing`) | garments, armour, gloves, boots, helms | the item may sit a little inside its *own* body region (up to the slot's Inward distance) without being cut; any other region (torso, the opposite limb) still hides it |
+| *Clothing: limbs/head* (`clothing`) | garments, armour, gloves, boots, helms | the item may sit a little inside its *own* body region (up to the slot's Inward distance) without being cut; the same holds for the region across one joint, so a shirt is not cut at the shoulder or elbow; any other region (the opposite limb) still hides it |
 | *Attachment: whole body* (`body`) | back items, quivers (their default), anything that must never sink into the body | only the renderer's normal depth margin; no allowance |
 | *No body masking* (`none`) | debugging, or items that must always draw on top | no body masking at all |
 
 Left and right stay distinct: a left bracer gets no allowance from the right arm.
+
+The client's own order also matters: it draws a **cloak behind the character only when the character faces you** (SE).
+In the other facings the cloak is drawn over the clothes. A cloak that is always at the back looks wrong from behind.
 
 ## Prerequisites
 
@@ -60,7 +63,7 @@ garments and the CC0 starters). Then tune:
 - **Inward** (0–5 cm): body faces up to this far *inside* the item are hidden. It is also the allowance that
   `clothing` occlusion gives the item in its own body region.
 
-Turn on **Hidden faces** to see the hidden faces in red; use **2×2** to check front, side and back together. The
+Turn on **Hidden faces**: hidden faces that still show through the clothes are drawn red, so a good fit shows none; use **2×2** to check front, side and back together. The
 counter next to the timeline shows how many body faces are hidden in the current pose.
 
 ### 3. Measure

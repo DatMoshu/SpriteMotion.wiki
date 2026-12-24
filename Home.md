@@ -27,7 +27,8 @@ python tools/uo-content/pipeline.py setup --source third_party/UO_Model3D_v13
 launchers\editor\workbench.bat cc0-starter
 ```
 
-Content Studio opens at `http://127.0.0.1:8772` and Fit Lab at `http://127.0.0.1:8774`. You need Python 3.10+,
+Content Studio opens at `http://127.0.0.1:8772` and Fit Lab at `http://127.0.0.1:8774`. To dress a character with one
+click per item, try the new [Wardrobe](Wardrobe) (on the `int` branch). You need Python 3.10+,
 Blender 4.2+ and Git LFS. Client staging and original-sprite reference views also need your own UO client
 (`SPRITEMOTION_UO_SOURCE`).
 
@@ -35,11 +36,12 @@ Blender 4.2+ and Git LFS. Client staging and original-sprite reference views als
 
 | Component | What it does |
 |---|---|
+| [Wardrobe](Wardrobe) | Browse items as thumbnails, press **Equip** and see them on the animated UO character; layers, undo, dyes, saved outfits, sprite export. Opens the bundled CC0 items or the 3D models of your own client installation |
 | [Content Studio](Content-Studio) | Import GLB/FBX/STL/BLEND items or pick a CC0 starter; build a 5-action preview or all 35 actions; review all 8 facings; download VD and import packages |
 | [Fit Lab](Fit-Lab) | Live 3D body through the UO camera; per-slot offset, rotation, scale and binding; scoped corrections; body hiding under clothes; Blender render pane; undo, history and autosave |
 | [Blender Build Pipeline](Blender-Build-Pipeline) | 256×256 canvas, anchor (128,192); independent VD alpha and anchor validation; selective rebuilds that leave untouched blocks byte-identical |
 | Client staging | Patched **copies** of `anim.mul`/`anim.idx`, `art.mul`, tiledata and a cosmetic ModernUO/ServUO item class. Your client is never modified |
-| [CC0 starter equipment](Gallery) | Audited CC0 examples for all 25 UO layer routes |
+| [CC0 starter equipment](Gallery) | CC0 examples for all 25 UO layer routes, modelled on the UO body |
 | [Sprite Pose Editor](Sprite-Pose-Editor) | The earlier reconstruction workflow: annotate sprites, fit a rig, render, compare |
 
 ## Guides
@@ -66,4 +68,5 @@ testing, and equipping items on your own test shard. Start with [Contributing](C
 ## Credits
 
 The UO body is **UO_Model3D v13 by Levy** ([Kserian/UO_Model3D](https://github.com/Kserian/UO_Model3D)), included
-with permission. CC0 starter items come from [Quaternius](https://quaternius.com/) and [Kenney](https://kenney.nl/).
+with permission. The CC0 clothing, armour, sword and shield were made for this project; the hood and jewellery come from
+[Quaternius](https://quaternius.com/) and [Kenney](https://kenney.nl/).

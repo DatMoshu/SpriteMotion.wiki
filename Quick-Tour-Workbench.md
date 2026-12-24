@@ -3,6 +3,8 @@
 The workbench launcher starts **Content Studio** and **Fit Lab** together. This tour takes a bundled CC0 starter
 item from "pick it" to "rendered sprites and an import package" in about ten steps.
 
+> Want to dress a character first and tune later? Start with the [Wardrobe](Wardrobe) (on the `int` branch).
+
 **Before you start:** complete [Installation](Installation): Python environment, `SPRITEMOTION_UO_SOURCE`,
 the UO_Model3D v13 setup and Blender.
 
@@ -58,11 +60,11 @@ or wrong front/back order.
 
 ## 4. Fix the fit in Fit Lab
 
-Click **Open Fit Lab** and pick the same slot (OuterTorso) on the left.
+Click **Open Fit Lab** and pick the same slot (Cloak) on the left.
 
 ![Fit Lab overview](images/fit-lab-overview.png)
 
-- **Fit tab:** change Offset X/Y/Z, Rotate X/Y/Z, Scale, Front/back depth and Binding (skinned or rigid). These are
+- **Fit tab:** change Offset X/Y/Z, Rotate X/Y/Z, Scale, Front/back depth and Binding. These are
   the base fit for every animation and direction.
 - **Hide body under clothes:** keep it on for garments so body faces under the item cannot poke through.
 - Use the action dropdown and the **direction ring** (0–7; dashed 5–7 are mirrored) and **Play** to check the fit in

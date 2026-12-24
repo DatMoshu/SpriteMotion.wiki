@@ -108,6 +108,9 @@ Then import `item.vd` into an unused animation slot in UOFiddler, or stage patch
 
 - **Wrong Blender.** The pipeline needs 4.2 or newer; the pose editor's female scene needs 5.2. Point
   `SPRITEMOTION_BLENDER` at the right one.
+- **Skipping the quick preview.** `python tools/whole-outfit/run.py preview` shows items on the posed body in seconds.
+- **Reading a mounted frame as damage.** In mounted actions the renderer cuts away what the horse covers, so a cloak's
+  lower edge looks torn until the client draws the horse.
 - **Building full before the preview is right.** A full build is 1,050 frames; fix the fit on a preview first.
 - **Expecting an old render to pick up a fit change.** Renders freeze their fit. Rebuild changed blocks or build again.
 - **Editing the fit while a lab build runs.** The build uses the fit saved when it started; later edits need another

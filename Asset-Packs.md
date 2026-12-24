@@ -37,7 +37,8 @@ A mapping may go in `games/<game>/asset-packs/` only if its pack's license allow
 | `role` | `root`, `deform`, `twist`, `finger`, `attach`, `face`, `dynamic`, `ik`, `prop` |
 | `target` | Target-rig bone that receives this bone's weights |
 | `end` | On **aligned** bones: the source bone at the far end of the chain |
-| `keep_orientation` | Aligned bone that is moved only, not rotated or scaled (spine, head) |
+| `keep_orientation` | Aligned bone that is moved only, not rotated (spine, head) |
+| `scale`, `offset` | For bodies that share a joint but differ in size beyond it (head, feet, chest height). Measure both bodies; do not tune by eye |
 | `target_end` | Optional target bone ending the aligned chain (e.g. a knuckle for wrist-to-knuckle chains) |
 | `end_from_parent` | With `end: null`, extrapolate the previous segment for a terminal finger |
 | `follows` | For a non-aligned bone: the aligned ancestor it moves with |
@@ -58,7 +59,12 @@ One entry per part **type**.
 | `alternatives` | Other layers that fit some pieces |
 | `pair` | The mirrored part; left and right become one item (one UO layer = one item) |
 | `studio_part` | Fit template: `helm`, `chest`, `arms`, `gloves`, `legs`, `boots`, `robe`, `cloak`, `skirt`, `weapon`, `shield`, `bow`, `quiver` |
-| `bind` | `skinned` or `rigid` |
+| `bind` | `canonical` (the UO model's own binder: cloak swing, robe and skirt leg push, smooth joints; the best default), `skinned` (the pack's own weights) or `rigid` (one bone) |
+| `bind_part` | Which of the model binder's parts to use when it differs from `studio_part`, for example `robe` for a surcoat |
+| `space` | `source` (moved onto the UO rig through the bone map) or `target` (modelled directly on the UO rest pose) |
+| `place` | `canonical` puts a held item into the hand with the model's own grip and angle |
+| `conform`, `girth` | Fit a garment made for a slimmer body: how much wider it gets per bone, and which kind of garment it is for the final push out of the skin |
+| `outline` | Brightness of the 1-pixel edge. Blades are all edge and need about 0.85, or they turn black |
 | `offset`, `rotate`, `scale`, `depth_scale` | Rest-pose fit |
 | `surface_clearance` | Push close-fitting shells out of the body surface before binding |
 | `hide_body` | `{enabled, outward, inward}`: hide body faces under the part |
@@ -83,6 +89,21 @@ One entry per part **type**.
 | 11 | Hair | yes | 24 | InnerLegs | yes |
 | 12 | Waist | yes | 25 | Mount | internal |
 | 13 | InnerTorso | yes | | | |
+
+## Adding your own item
+
+> **New.** This is on the `int` branch until the next merge into `main`: run `git switch int` first.
+
+An item modelled on the UO rest pose (metres, Z up, facing -Y) needs no bone map:
+
+```powershell
+python tools/whole-outfit/run.py add --pack <folder> --id my-cap --slot Helm --file my-cap.glb
+python tools/whole-outfit/run.py preview --catalog <folder> --out preview.png my-cap
+python tools/whole-outfit/run.py build --catalog <folder> --work <folder> my-cap
+```
+
+`preview` shows the item on the posed character in a few seconds and warns about wrong units or a wrong position, before
+you spend time on a render.
 
 ## Adding a pack
 

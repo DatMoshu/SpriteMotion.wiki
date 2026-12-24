@@ -14,6 +14,7 @@
 - [Take content into GUO](Guide-Export-to-GUO)
 
 **Tools**
+- [Wardrobe](Wardrobe)
 - [Content Studio](Content-Studio)
 - [Fit Lab](Fit-Lab)
 - [Blender Build Pipeline](Blender-Build-Pipeline)

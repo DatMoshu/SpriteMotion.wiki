@@ -34,7 +34,7 @@ item mesh ──► place on body region ──► bind to UO_Rig ──► appl
 
 1. **Place and bind.** Automatic placement at the slot's body region, or your supplied world coordinates. Helmets
    bind rigidly to the head, clothing gets surface-weight transfer, cloaks/skirts use cloth templates; pack parts use
-   their mapping (`skinned` or `rigid`).
+   their mapping (`canonical`, `skinned` or `rigid`). `canonical` uses the UO model's own binder and hand placement.
 2. **Fit.** Slot fit, item and left/right offsets and scoped corrections from Fit Lab are applied to rest geometry
    before animation, in Blender XYZ metres/degrees.
 3. **Hide body.** With `hide_body` enabled, body faces under the part are deleted from the *fitting* body. The count

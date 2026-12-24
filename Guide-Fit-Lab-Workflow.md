@@ -66,7 +66,7 @@ A slider drag is one undo step. Saves happen 800 ms after you stop (**Saved to d
 In **Hide body under this slot**, keep it on for garments. **Outward** and **Inward** set how close a body face must
 be to the item to be hidden. Turn on **Hidden faces** to see them in red, from all four sides in 2×2.
 
-![Hidden body faces in red under the shirt](images/fit-lab-hidden-faces.png)
+![Hidden faces switched on, with no red showing through the shirt](images/fit-lab-hidden-faces.png)
 
 Hiding too much shows gaps where the body should be visible (wrists, neck); hiding too little lets the body poke
 through and cut holes in the item sprite.
