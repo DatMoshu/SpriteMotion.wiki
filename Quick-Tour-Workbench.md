@@ -38,7 +38,7 @@ work in the current tool stays where it is.
 ![Content Studio with a starter selected](images/studio-starter-selected.png)
 
 1. In **Create an item**, open **Bundled CC0 starter — UO layer** and choose an entry, for example
-   `20. Cloak — cloak (animated)`. **Download source GLB** gives you the model itself.
+   `17. MiddleTorso — tunic (animated)`. **Download source GLB** gives you the model itself.
 2. Leave **Build** on **Preview · 5 actions**.
 3. Click **Build item**.
 
@@ -60,7 +60,7 @@ or wrong front/back order.
 
 ## 4. Fix the fit in Fit Lab
 
-Click **Open Fit Lab** and pick the same slot (Cloak) on the left.
+Click **Open Fit Lab** and pick the same slot (MiddleTorso) on the left.
 
 ![Fit Lab overview](images/fit-lab-overview.png)
 

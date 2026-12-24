@@ -21,7 +21,7 @@ The occlusion modes:
 
 | Mode (saved value) | Use for | Behaviour |
 |---|---|---|
-| *Clothing: limbs/head* (`clothing`) | garments, armour, gloves, boots, helms | the item may sit a little inside its *own* body region (up to the slot's Inward distance) without being cut; the same holds for the region across one joint, so a shirt is not cut at the shoulder or elbow; any other region (the opposite limb) still hides it |
+| *Clothing: limbs/head* (`clothing`) | garments, armour, gloves, boots, helms | the item may sit a little inside its *own* body region (up to the slot's Inward distance) without being cut; the same holds for the region across one joint, so a shirt is not cut at the shoulder or elbow (chest and upper arm count as neighbours); any other region (the opposite limb) still hides it |
 | *Attachment: whole body* (`body`) | back items, quivers (their default), anything that must never sink into the body | only the renderer's normal depth margin; no allowance |
 | *No body masking* (`none`) | debugging, or items that must always draw on top | no body masking at all |
 
@@ -29,6 +29,12 @@ Left and right stay distinct: a left bracer gets no allowance from the right arm
 
 The client's own order also matters: it draws a **cloak behind the character only when the character faces you** (SE).
 In the other facings the cloak is drawn over the clothes. A cloak that is always at the back looks wrong from behind.
+It is still one flat layer: cloth that lies **over** the shoulders is cut by the arms and reads as loose patches. Model a
+cape that hangs from the neck and stays between the arms, like the starter cape.
+
+The renderer also closes pinholes: a spot of covered skin of up to 24 sprite pixels with visible cloth all the way round
+it is drawn as cloth. A bent shoulder or heel can push right through a garment there. Hands, the head and the neck still
+cut the item, and so does anything that reaches the garment's outline.
 
 ## Prerequisites
 

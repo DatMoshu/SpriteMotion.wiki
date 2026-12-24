@@ -1,8 +1,8 @@
 # Gallery
 
 Every image here was made with the current tools on **Levy's UO_Model3D body** (body 0x190, 54-bone rig) and the
-bundled **CC0 starter equipment**. No original UO client art appears on this page. Sprites and Fit Lab were captured 2026-12-23,
-Content Studio and the Sprite Pose Editor 2026-12-17; the steps are listed at the end.
+bundled **CC0 starter equipment**. No original UO client art appears on this page. Sprites, Fit Lab and Content Studio were captured 2026-12-23,
+the Sprite Pose Editor 2026-12-17; the steps are listed at the end.
 
 ## Rendered sprites
 
@@ -13,7 +13,8 @@ The five columns are the five stored directions; the client mirrors the other th
 
 ![CC0 outfit, walk, five stored directions](images/outfit-walk-5dir.gif)
 
-**Walk** (action 0): boots, pants, shirt, gloves, belt, hair, beard and cloak.
+**Walk** (action 0): boots, pants, shirt, gloves, belt, hair, beard and cape.
+The cape hangs from the neck between the arms, so an arm swing never cuts it into patches.
 
 ![CC0 outfit with sword and shield, one-handed slash, five stored directions](images/outfit-attack-5dir.gif)
 
@@ -85,11 +86,11 @@ The start page: **Create an item** (a CC0 starter, or your own asset or template
 
 ![Content Studio with a starter selected](images/studio-starter-selected.png)
 
-A bundled starter selected (20. Cloak), with **Download source GLB**.
+A bundled starter selected (17. MiddleTorso), with **Download source GLB**.
 
 ![Content Studio animation review](images/studio-review.png)
 
-**Animation review** of the cloak build from the back (NW). With your own client files the review draws the original
+**Animation review** of the tunic build from the back (NW). With your own client files the review draws the original
 UO body under the item; without them it draws the model body.
 
 ## Sprite Pose Editor and the sample character
